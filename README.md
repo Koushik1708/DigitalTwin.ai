@@ -214,13 +214,30 @@ pip install -e .
 
 ## 9. Testing & Verification
 
-Run dedicated Phase 4A Flow Analyzer test suite:
+### Unit & Integration Tests
+Run dedicated Phase 4A Flow Analyzer test suite (28 unit tests):
 
 ```bash
 python -m pytest tests/test_twin/test_flow_analyzer.py -v
 ```
 
-Run full project regression test suite:
+### Manual Validation Suite (20 Scenarios)
+Execute the complete positive manual validation command pack across 20 factory scenarios:
+
+```bash
+python scripts/manual_validation/run_validation.py --all
+```
+
+### Calibrated False-Alarm / Negative-Control Suite (7 Cases)
+Execute the negative-control validation pack evaluating false-positive signal discrimination:
+
+```bash
+python scripts/manual_validation/run_validation.py --false-alarm-all
+```
+
+👉 Detailed Results Report: [FALSE_ALARM_CALIBRATED_VALIDATION_REPORT.md](FALSE_ALARM_CALIBRATED_VALIDATION_REPORT.md)
+
+### Full Project Regression Suite
 
 ```bash
 python -m pytest tests/ -v --deselect tests/simulator_engine/test_shift_orchestrator.py::test_8_hour_shift_execution_no_deadlock

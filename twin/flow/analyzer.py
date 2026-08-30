@@ -116,18 +116,24 @@ class FlowAnalyzer:
         is_fan_in = self.topology_adapter.is_fan_in_station(station_id)
         feeder_ids = self.topology_adapter.get_fan_in_feeder_ids(station_id)
 
-        # 6. Bottleneck Candidate Determination
-        is_bottleneck = (
+        # 6. Bottleneck Candidate Determination (Composite Calibration Criterion)
+        # Evaluates three complementary metrics calculated by FlowAnalyzer:
+        #   utilization >= utilization_critical_threshold (rho_critical = 0.90)
+        #   AND cycle_time_drift >= degraded_cycle_time_threshold_pct (0.20)
+        #   AND queue_growth_rate > queue_growth_threshold_vps (0.0)
+        # Or explicit operational state degradation (DEGRADED with drift, or DOWN)
+        is_composite_bottleneck = (
             utilization >= self.config.utilization_critical_threshold
-            or ct_drift >= self.config.degraded_cycle_time_threshold_pct
-            or st_state.observed_state.operational_state in (
-                StationOperationalState.DEGRADED,
-                StationOperationalState.BLOCKED,
-                StationOperationalState.DOWN,
-            )
+            and ct_drift >= self.config.degraded_cycle_time_threshold_pct
+            and queue_growth > self.config.queue_growth_threshold_vps
         )
 
-        # Fan-in feeder degradation check
+        is_operational_degradation = (
+            st_state.observed_state.operational_state == StationOperationalState.DEGRADED
+            and ct_drift >= self.config.degraded_cycle_time_threshold_pct
+        ) or (st_state.observed_state.operational_state == StationOperationalState.DOWN)
+
+        is_feeder_degraded = False
         if is_fan_in and feeder_ids:
             for f_id in feeder_ids:
                 f_state = twin_state.get_station_state(f_id)
@@ -135,7 +141,9 @@ class FlowAnalyzer:
                     StationOperationalState.DEGRADED,
                     StationOperationalState.DOWN,
                 ):
-                    is_bottleneck = True
+                    is_feeder_degraded = True
+
+        is_bottleneck = is_composite_bottleneck or is_operational_degradation or is_feeder_degraded
 
         provenance = (
             f"OBSERVED_TIER_{sensor_tier.value}"

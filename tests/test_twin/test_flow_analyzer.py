@@ -244,3 +244,98 @@ def test_none_sensor_coverage_behavior(flow_analyzer, twin_state):
     m = flow_analyzer.analyze_station("ST_BODY_03", twin_state)
     assert m.sensor_tier == SensorTier.NONE
     assert m.provenance_source == "INFERRED_TIER_NONE"
+
+
+# 21. Composite Calibration: Genuine Sustained Degradation
+def test_composite_genuine_sustained_degradation(flow_analyzer, twin_state):
+    st_id = "ST_BODY_01"
+    tracker = twin_state.station_trackers[st_id]
+    tracker._current_cycle_time_sec = 145.6
+    tracker._telemetry_count = 10
+    tracker._reevaluate_fsm()
+    
+    metrics = flow_analyzer.analyze_station(st_id, twin_state)
+    assert metrics.cycle_time_drift > 0.20
+    assert metrics.utilization >= 0.90
+    assert metrics.is_bottleneck_candidate is True
+
+
+# 22. Composite Calibration: Normal High Utilization
+def test_composite_normal_high_utilization(flow_analyzer, twin_state):
+    st_id = "ST_BODY_01"
+    tracker = twin_state.station_trackers[st_id]
+    tracker._current_cycle_time_sec = 56.7
+    tracker._telemetry_count = 10
+    tracker._reevaluate_fsm()
+
+    metrics = flow_analyzer.analyze_station(st_id, twin_state)
+    assert metrics.utilization >= 0.90
+    assert metrics.cycle_time_drift < 0.20
+    assert metrics.is_bottleneck_candidate is False
+
+
+# 23. Composite Calibration: Temporary Cycle-Time Spike Recovery
+def test_composite_transient_cycle_time_spike(flow_analyzer, twin_state):
+    st_id = "ST_BODY_01"
+    tracker = twin_state.station_trackers[st_id]
+    tracker._current_cycle_time_sec = 58.2
+    tracker._telemetry_count = 10
+    tracker._reevaluate_fsm()
+
+    metrics = flow_analyzer.analyze_station(st_id, twin_state)
+    assert metrics.cycle_time_drift < 0.20
+    assert metrics.is_bottleneck_candidate is False
+
+
+# 24. Composite Calibration: Queue Burst Without CT Degradation
+def test_composite_queue_burst_without_ct_degradation(flow_analyzer, twin_state):
+    st_id = "ST_BODY_01"
+    tracker = twin_state.station_trackers[st_id]
+    tracker._current_cycle_time_sec = 55.0
+    tracker._telemetry_count = 10
+    tracker._reevaluate_fsm()
+
+    metrics = flow_analyzer.analyze_station(st_id, twin_state)
+    assert metrics.cycle_time_drift == 0.0
+    assert metrics.is_bottleneck_candidate is False
+
+
+# 25. Composite Calibration: Sensor Outage / Low Coverage Isolation
+def test_composite_sensor_outage_isolation(flow_analyzer, twin_state):
+    st_id = "ST_BODY_01"
+    tracker = twin_state.station_trackers[st_id]
+    tracker._telemetry_count = 0
+    tracker._active_outage = True
+    tracker._reevaluate_fsm()
+
+    metrics = flow_analyzer.analyze_station(st_id, twin_state)
+    assert metrics.data_completeness == 0.30
+    assert metrics.is_bottleneck_candidate is False
+
+
+# 26. Existing Demo 2.5x Degradation Verification
+def test_composite_demo_degradation_verification(flow_analyzer, twin_state):
+    st_id = "ST_BODY_01"
+    tracker = twin_state.station_trackers[st_id]
+    tracker._current_cycle_time_sec = 145.6
+    tracker._telemetry_count = 10
+    tracker._reevaluate_fsm()
+
+    metrics = flow_analyzer.analyze_station(st_id, twin_state)
+    assert metrics.is_bottleneck_candidate is True
+    assert metrics.effective_cycle_time_seconds == 145.6
+    assert metrics.cycle_time_drift > 1.0
+
+
+# 27. Determinism Check
+def test_composite_determinism_check(flow_analyzer, twin_state):
+    m1 = flow_analyzer.analyze_station("ST_BODY_01", twin_state)
+    m2 = flow_analyzer.analyze_station("ST_BODY_01", twin_state)
+    assert m1.model_dump() == m2.model_dump()
+
+
+# 28. Ground-Truth Isolation Check
+def test_composite_ground_truth_isolation_check(flow_analyzer, twin_state):
+    m = flow_analyzer.analyze_station("ST_BODY_01", twin_state)
+    assert_ground_truth_isolation(m)
+

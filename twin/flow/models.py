@@ -10,14 +10,17 @@ from domain.enums import SensorTier, StationOperationalState
 class FlowAnalyzerConfig(BaseModel):
     """Configurable candidate parameters for FlowAnalyzer.
     
-    NOTE: Parameters such as rolling_window_seconds and utilization_critical_threshold
-    are ENGINEERING DECISIONS and are configured via this model.
+    NOTE: Parameters such as rolling_window_seconds, utilization_critical_threshold,
+    degraded_cycle_time_threshold_pct, and queue_growth_threshold_vps are
+    ENGINEERING CALIBRATION DECISIONS and are configured via this model.
+    They are NOT source-backed mandatory specifications.
     """
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     rolling_window_seconds: float = Field(default=180.0, gt=0.0)
     utilization_critical_threshold: float = Field(default=0.90, gt=0.0)
-    degraded_cycle_time_threshold_pct: float = Field(default=0.25, ge=0.0)
+    degraded_cycle_time_threshold_pct: float = Field(default=0.20, ge=0.0)
+    queue_growth_threshold_vps: float = Field(default=0.0, ge=0.0)
     min_telemetry_samples: int = Field(default=1, ge=0)
 
 
