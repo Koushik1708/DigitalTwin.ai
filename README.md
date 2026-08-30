@@ -33,12 +33,19 @@ DigitalTwin.ai replaces threshold alerts and unexplainable black-box models with
 
 ---
 
-## 4. Prototype Demonstration
+## 4. Persona-Based Prototype Demonstration
 
-To run the end-to-end Round 2 prototype demonstration:
+DigitalTwin.ai supports multi-persona decision views consuming the **exact same underlying twin state and intelligence engine**:
 
 ```bash
-python scripts/run_demo.py
+# 1. Floor Supervisor View (Default) - Station metrics, telemetry evidence & immediate rebalance action
+python scripts/run_demo.py --view supervisor
+
+# 2. Plant Manager View - Shift production summary, throughput, WIP & constraint frequency
+python scripts/run_demo.py --view manager
+
+# 3. Executive Leadership View - Concise business impact, financial risk & strategic deployment value
+python scripts/run_demo.py --view leadership
 ```
 
 ### Expected Output Example:
@@ -273,8 +280,15 @@ For the detailed Round 2 business case, problem framing, target user personas, c
 
 ---
 
-## 12. Current Prototype Limitations
+## 12. Current Prototype Limitations & Deployment Strategy
 
-- **Synthetic Event Stream**: Uses discrete-event simulation data; physical OPC-UA / MQTT connectors are planned for Phase 7.
-- **Analytical Intelligence**: Flow metrics use exact deterministic physics equations ($\lambda, \mu, \rho$), not trained deep neural networks.
-- **Console Demonstration Interface**: Demonstration output is CLI-based; full 3D web dashboard UI is planned for Phase 8.
+### Explicit Prototype Limitations
+- **Synthetic Event Stream**: Uses discrete-event simulation data (`ShiftOrchestrator`); physical OPC-UA / MQTT industrial connectors are planned for Phase 7.
+- **Analytical Intelligence**: Flow metrics use exact deterministic queueing physics ($\lambda, \mu, \rho$), not trained deep neural networks or black-box ML models.
+- **Console Demonstration Interface**: Demonstration output is CLI-based; a web dashboard UI is planned for Phase 8.
+
+### Maintenance-Window Deployment Strategy
+DigitalTwin.ai operates under a **Human-in-the-Loop Supervisory Protocol**:
+1. **Real-Time Detection**: FlowAnalyzer detects bottlenecks ($\rho \ge 0.90 \land dCT \ge 0.20 \land dQ/dt > 0.0$) and emits evidence-backed recommendations.
+2. **Supervisory Review**: Line supervisors review recommendations alongside attached `evidence_ids`.
+3. **Scheduled Execution**: Non-emergency rebalancing actions are scheduled for execution during planned maintenance windows (e.g., end-of-shift or shift-change breaks) to eliminate unintended main-line stoppage costs.
