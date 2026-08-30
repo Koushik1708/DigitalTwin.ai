@@ -237,6 +237,15 @@ python scripts/manual_validation/run_validation.py --false-alarm-all
 
 👉 Detailed Results Report: [FALSE_ALARM_CALIBRATED_VALIDATION_REPORT.md](FALSE_ALARM_CALIBRATED_VALIDATION_REPORT.md)
 
+### Important Case Validation Pack (9 Cases)
+Execute the 9 high-value important factory scenario validators (Downtime, Blocking, Starvation, Defect Propagation, Multiple Defects, Severity Mapping, Combined E2E, Recovery):
+
+```bash
+python scripts/manual_validation/run_important_cases.py --all
+```
+
+👉 Detailed Results Report: [IMPORTANT_CASE_VALIDATION_REPORT.md](IMPORTANT_CASE_VALIDATION_REPORT.md)
+
 ### Full Project Regression Suite
 
 ```bash
