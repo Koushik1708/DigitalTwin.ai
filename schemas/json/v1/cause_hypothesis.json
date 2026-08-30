@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/cause_hypothesis.json",
+  "title": "CauseHypothesis",
+  "type": "object",
+  "required": [
+    "hypothesis_id",
+    "target_event_id",
+    "candidate_origin_station_id",
+    "rank",
+    "probability",
+    "confidence",
+    "evidence_ids",
+    "reasoning_method"
+  ],
+  "properties": {
+    "hypothesis_id": { "type": "string" },
+    "target_event_id": { "type": "string" },
+    "candidate_origin_station_id": { "type": "string" },
+    "rank": { "type": "integer", "minimum": 1 },
+    "probability": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "confidence": { "$ref": "common/confidence.json" },
+    "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "reasoning_method": { "type": "string" },
+    "alternative_candidate_station_ids": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

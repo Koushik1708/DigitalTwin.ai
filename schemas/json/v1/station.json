@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/station.json",
+  "title": "Station",
+  "type": "object",
+  "required": [
+    "station_id",
+    "line_id",
+    "name",
+    "stage",
+    "process_type",
+    "nominal_cycle_time_seconds",
+    "target_throughput_per_hour",
+    "upstream_station_ids",
+    "downstream_station_ids",
+    "sensor_coverage_tier",
+    "criticality",
+    "is_active"
+  ],
+  "properties": {
+    "station_id": { "type": "string" },
+    "line_id": { "type": "string" },
+    "name": { "type": "string" },
+    "stage": { "type": "string", "enum": ["BODY_CONSTRUCTION", "PAINT", "FINAL_ASSEMBLY", "INSPECTION"] },
+    "process_type": { "type": "string" },
+    "nominal_cycle_time_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "target_throughput_per_hour": { "type": "number", "exclusiveMinimum": 0 },
+    "upstream_station_ids": { "type": "array", "items": { "type": "string" } },
+    "downstream_station_ids": { "type": "array", "items": { "type": "string" } },
+    "sensor_coverage_tier": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "NONE"] },
+    "criticality": { "type": "string", "enum": ["CRITICAL", "MAJOR", "MINOR", "ROUTINE"] },
+    "is_active": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

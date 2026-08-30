@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/event_envelope.json",
+  "title": "EventEnvelope",
+  "type": "object",
+  "required": [
+    "event_id",
+    "correlation_id",
+    "event_type",
+    "event_timestamp",
+    "ingestion_timestamp",
+    "source",
+    "entity_id",
+    "schema_version",
+    "payload"
+  ],
+  "properties": {
+    "event_id": { "type": "string" },
+    "correlation_id": { "type": "string" },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "LINE_STARTED",
+        "LINE_STOPPED",
+        "VEHICLE_ENTERED_STATION",
+        "VEHICLE_EXITED_STATION",
+        "TELEMETRY_RECORDED",
+        "OPERATOR_OBSERVATION",
+        "STATION_STATE_CHANGED",
+        "STATION_DEGRADED",
+        "STATION_RECOVERED",
+        "QUALITY_CHECK",
+        "DEFECT_DETECTED",
+        "PREDICTION_CREATED",
+        "PREDICTION_VALIDATED",
+        "RECOMMENDATION_CREATED",
+        "INTERVENTION_RECORDED",
+        "OUTCOME_RECORDED"
+      ]
+    },
+    "event_timestamp": { "type": "string", "format": "date-time" },
+    "ingestion_timestamp": { "type": "string", "format": "date-time" },
+    "source": { "type": "string" },
+    "entity_id": { "type": "string" },
+    "schema_version": { "type": "string", "default": "1.0.0" },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": false
+}

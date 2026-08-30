@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/sensor.json",
+  "title": "Sensor",
+  "type": "object",
+  "required": ["sensor_id", "station_id", "metric_type", "unit", "is_healthy", "coverage_tier"],
+  "properties": {
+    "sensor_id": { "type": "string" },
+    "station_id": { "type": "string" },
+    "metric_type": { "type": "string", "enum": ["CYCLE_TIME", "TORQUE", "TEMPERATURE", "VIBRATION", "PHOTO_EYE", "RFID"] },
+    "unit": { "type": "string" },
+    "is_healthy": { "type": "boolean" },
+    "coverage_tier": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "NONE"] }
+  },
+  "additionalProperties": false
+}

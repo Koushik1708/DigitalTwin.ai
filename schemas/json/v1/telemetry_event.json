@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/telemetry_event.json",
+  "title": "TelemetryEvent",
+  "type": "object",
+  "required": [
+    "event_id",
+    "correlation_id",
+    "event_timestamp",
+    "ingestion_timestamp",
+    "station_id",
+    "sensor_id",
+    "metric_type",
+    "value",
+    "unit",
+    "provenance",
+    "data_quality_score"
+  ],
+  "properties": {
+    "event_id": { "type": "string" },
+    "correlation_id": { "type": "string" },
+    "event_timestamp": { "type": "string", "format": "date-time" },
+    "ingestion_timestamp": { "type": "string", "format": "date-time" },
+    "station_id": { "type": "string" },
+    "sensor_id": { "type": "string" },
+    "metric_type": { "type": "string" },
+    "value": { "type": "number" },
+    "unit": { "type": "string" },
+    "provenance": { "$ref": "common/provenance.json" },
+    "data_quality_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+  },
+  "additionalProperties": false
+}

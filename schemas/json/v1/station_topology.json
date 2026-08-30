@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/station_topology.json",
+  "title": "StationTopology",
+  "type": "object",
+  "required": ["line_id", "topology_version", "stations", "edges", "updated_at"],
+  "properties": {
+    "line_id": { "type": "string" },
+    "topology_version": { "type": "string" },
+    "stations": { "type": "array", "items": { "$ref": "station.json" } },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from_station_id", "to_station_id", "relationship_type"],
+        "properties": {
+          "from_station_id": { "type": "string" },
+          "to_station_id": { "type": "string" },
+          "relationship_type": { "type": "string", "enum": ["DIRECT_FLOW", "FAN_IN", "FAN_OUT", "BYPASS"] },
+          "buffer_capacity": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

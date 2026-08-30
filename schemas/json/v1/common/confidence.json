@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/common/confidence.json",
+  "title": "Confidence",
+  "type": "object",
+  "required": [
+    "score",
+    "level",
+    "data_completeness",
+    "evidence_strength",
+    "sensor_coverage_weight",
+    "uncertainty_reasons"
+  ],
+  "properties": {
+    "score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "level": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+    "data_completeness": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "evidence_strength": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "sensor_coverage_weight": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "uncertainty_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

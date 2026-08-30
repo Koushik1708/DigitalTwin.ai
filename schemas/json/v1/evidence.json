@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/evidence.json",
+  "title": "Evidence",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "evidence_type",
+    "source_reference",
+    "timestamp",
+    "metric_or_observation",
+    "relevance_score"
+  ],
+  "properties": {
+    "evidence_id": { "type": "string" },
+    "evidence_type": { "type": "string", "enum": ["SENSOR", "OPERATOR", "HISTORICAL", "GRAPH", "STATISTICAL", "QUALITY", "SIMULATION"] },
+    "source_reference": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "metric_or_observation": { "type": "string" },
+    "relevance_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "explanation": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,21 @@
+# Python / Pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Simulation Output Datasets & Temporary JSONL
+output_shift/
+*.jsonl
+!simulator/config/*.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+*.bak

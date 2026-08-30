@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/prediction.json",
+  "title": "Prediction",
+  "type": "object",
+  "required": [
+    "prediction_id",
+    "prediction_type",
+    "target_station_id",
+    "created_at",
+    "horizon_minutes",
+    "probability",
+    "confidence",
+    "evidence_ids",
+    "algorithm_version"
+  ],
+  "properties": {
+    "prediction_id": { "type": "string" },
+    "prediction_type": { "type": "string", "enum": ["BOTTLENECK", "DEFECT_RISK", "STATION_DEGRADATION", "QUEUE_PROPAGATION"] },
+    "target_station_id": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "horizon_minutes": { "type": "number", "exclusiveMinimum": 0 },
+    "probability": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "confidence": { "$ref": "common/confidence.json" },
+    "projected_wip_impact": { "type": "integer" },
+    "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "algorithm_version": { "type": "string" }
+  },
+  "additionalProperties": false
+}

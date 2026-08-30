@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/operator_observation.json",
+  "title": "OperatorObservation",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "correlation_id",
+    "event_timestamp",
+    "ingestion_timestamp",
+    "station_id",
+    "observation_type",
+    "content",
+    "operator_role",
+    "provenance"
+  ],
+  "properties": {
+    "observation_id": { "type": "string" },
+    "correlation_id": { "type": "string" },
+    "event_timestamp": { "type": "string", "format": "date-time" },
+    "ingestion_timestamp": { "type": "string", "format": "date-time" },
+    "station_id": { "type": "string" },
+    "observation_type": { "type": "string", "enum": ["CYCLE_DELAY", "TOOL_WEAR", "PARTS_SHORTAGE", "VISUAL_DEFECT", "MANUAL_BYPASS"] },
+    "content": { "type": "string" },
+    "operator_role": { "type": "string" },
+    "provenance": { "$ref": "common/provenance.json" }
+  },
+  "additionalProperties": false
+}

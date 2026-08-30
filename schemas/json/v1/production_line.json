@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/production_line.json",
+  "title": "ProductionLine",
+  "type": "object",
+  "required": ["line_id", "plant_id", "name", "topology_version", "status", "created_at"],
+  "properties": {
+    "line_id": { "type": "string" },
+    "plant_id": { "type": "string" },
+    "name": { "type": "string" },
+    "topology_version": { "type": "string" },
+    "status": { "type": "string", "enum": ["RUNNING", "PAUSED", "STOPPED", "MAINTENANCE"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

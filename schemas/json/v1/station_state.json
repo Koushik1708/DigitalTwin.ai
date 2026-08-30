@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/station_state.json",
+  "title": "StationState",
+  "type": "object",
+  "required": [
+    "station_id",
+    "timestamp",
+    "observed_state",
+    "inferred_state"
+  ],
+  "properties": {
+    "station_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "observed_state": {
+      "type": "object",
+      "required": ["operational_state", "current_cycle_time_seconds", "wip_count", "telemetry_count"],
+      "properties": {
+        "operational_state": { "type": "string", "enum": ["NORMAL", "DEGRADED", "BLOCKED", "STARVED", "DOWN", "UNKNOWN"] },
+        "current_cycle_time_seconds": { "type": "number", "minimum": 0 },
+        "wip_count": { "type": "integer", "minimum": 0 },
+        "telemetry_count": { "type": "integer", "minimum": 0 },
+        "last_telemetry_timestamp": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "inferred_state": {
+      "type": "object",
+      "required": ["operational_state", "confidence_score", "provenance", "inference_method"],
+      "properties": {
+        "operational_state": { "type": "string", "enum": ["NORMAL", "DEGRADED", "BLOCKED", "STARVED", "DOWN", "UNKNOWN"] },
+        "estimated_cycle_time_seconds": { "type": "number", "minimum": 0 },
+        "predicted_queue_buildup": { "type": "integer" },
+        "confidence_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "provenance": { "$ref": "common/provenance.json" },
+        "inference_method": { "type": "string" },
+        "evidence_ids": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

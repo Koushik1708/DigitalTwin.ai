@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/intervention.json",
+  "title": "Intervention",
+  "type": "object",
+  "required": [
+    "intervention_id",
+    "recommendation_id",
+    "actor_role",
+    "action_taken",
+    "timestamp",
+    "status"
+  ],
+  "properties": {
+    "intervention_id": { "type": "string" },
+    "recommendation_id": { "type": "string" },
+    "actor_role": { "type": "string" },
+    "action_taken": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["ACCEPTED", "REJECTED", "MODIFIED", "DEFERRED"] },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/recommendation.json",
+  "title": "Recommendation",
+  "type": "object",
+  "required": [
+    "recommendation_id",
+    "prediction_id",
+    "target_station_id",
+    "action",
+    "reason",
+    "expected_impact",
+    "urgency",
+    "confidence",
+    "evidence_ids",
+    "created_at"
+  ],
+  "properties": {
+    "recommendation_id": { "type": "string" },
+    "prediction_id": { "type": "string" },
+    "target_station_id": { "type": "string" },
+    "action": { "type": "string", "enum": ["INSPECT", "REBALANCE", "ESCALATE", "MONITOR"] },
+    "reason": { "type": "string" },
+    "expected_impact": { "type": "string" },
+    "urgency": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+    "confidence": { "$ref": "common/confidence.json" },
+    "evidence_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

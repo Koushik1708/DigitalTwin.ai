@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/plant.json",
+  "title": "Plant",
+  "type": "object",
+  "required": ["plant_id", "name", "location", "timezone", "operating_status", "created_at"],
+  "properties": {
+    "plant_id": { "type": "string" },
+    "name": { "type": "string" },
+    "location": { "type": "string" },
+    "timezone": { "type": "string", "default": "UTC" },
+    "operating_status": { "type": "string", "enum": ["ACTIVE", "MAINTENANCE", "SHUTDOWN"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

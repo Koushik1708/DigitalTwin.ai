@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/common/timestamps.json",
+  "title": "DualTimestamps",
+  "type": "object",
+  "required": ["event_timestamp", "ingestion_timestamp"],
+  "properties": {
+    "event_timestamp": { "type": "string", "format": "date-time" },
+    "ingestion_timestamp": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

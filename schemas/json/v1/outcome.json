@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/outcome.json",
+  "title": "Outcome",
+  "type": "object",
+  "required": [
+    "outcome_id",
+    "prediction_id",
+    "evaluated_at",
+    "actual_state",
+    "prediction_was_correct",
+    "lead_time_minutes"
+  ],
+  "properties": {
+    "outcome_id": { "type": "string" },
+    "prediction_id": { "type": "string" },
+    "intervention_id": { "type": "string" },
+    "evaluated_at": { "type": "string", "format": "date-time" },
+    "actual_state": { "type": "string" },
+    "prediction_was_correct": { "type": "boolean" },
+    "lead_time_minutes": { "type": "number" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

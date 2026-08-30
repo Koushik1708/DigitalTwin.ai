@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digitaltwin.ai/schemas/v1/vehicle_passage.json",
+  "title": "VehicleStationPassage",
+  "type": "object",
+  "required": [
+    "passage_id",
+    "vin",
+    "station_id",
+    "entry_timestamp",
+    "exit_timestamp",
+    "actual_cycle_time_seconds",
+    "has_anomaly"
+  ],
+  "properties": {
+    "passage_id": { "type": "string" },
+    "vin": { "type": "string" },
+    "station_id": { "type": "string" },
+    "entry_timestamp": { "type": "string", "format": "date-time" },
+    "exit_timestamp": { "type": "string", "format": "date-time" },
+    "actual_cycle_time_seconds": { "type": "number", "minimum": 0 },
+    "process_measurements": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "operator_observation_ids": { "type": "array", "items": { "type": "string" } },
+    "has_anomaly": { "type": "boolean" },
+    "anomaly_type": { "type": "string" }
+  },
+  "additionalProperties": false
+}
